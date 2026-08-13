@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen.ai | Calming Intelligence</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050607;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-syne {
+            font-family: 'Syne', sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Liquid Opacity Frosted Glass UI Effect */
+        .liquid-ui {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px) saturate(160%);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .liquid-ui-heavy {
+            background: rgba(5, 6, 7, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Custom glow accents */
+        .glow-accent {
+            box-shadow: 0 0 50px 10px rgba(52, 211, 153, 0.12);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+
+    <!-- Background Video Wrapper -->
+    <div class="fixed inset-0 w-full h-full -z-20 overflow-hidden bg-black">
+        <video id="bgVideo" autoplay loop muted playsinline class="w-full h-full object-cover opacity-60 transition-opacity duration-1000"></video>
+        <!-- Liquid color overlay to blend the video into the theme -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050607] via-transparent to-[#050607]/80 pointer-events-none"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 py-4 px-6 md:px-12 flex justify-between items-center liquid-ui-heavy border-b border-white/5">
+        <div class="text-xl font-bold font-syne tracking-wide flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+            Zen.ai
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <a href="#connect" class="hidden md:inline-block border border-white/10 hover:border-emerald-400/50 bg-white/5 hover:bg-emerald-400/10 text-white text-xs uppercase tracking-widest py-2.5 px-5 rounded-full transition-all duration-300">
+                Launch Space
+            </a>
+            
+            <!-- Animated Hamburger Menu Button -->
+            <button id="menuBtn" class="relative z-50 flex flex-col justify-between w-6 h-4 group focus:outline-none" aria-label="Toggle Menu">
+                <span id="line1" class="w-full h-0.5 bg-white transition-all duration-300 origin-center"></span>
+                <span id="line2" class="w-full h-0.5 bg-white transition-all duration-300 my-1"></span>
+                <span id="line3" class="w-full h-0.5 bg-white transition-all duration-300 origin-center"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Side Drawer Menu -->
+    <div id="drawerMenu" class="fixed inset-y-0 right-0 w-full sm:w-80 h-full z-40 transform translate-x-full transition-transform duration-500 ease-in-out liquid-ui-heavy shadow-2xl flex flex-col justify-center items-center px-8 gap-8">
+        <p class="text-xs uppercase tracking-widest text-emerald-400 mb-2 font-semibold">Navigation</p>
+        
+        <!-- Project Link 1 -->
+        <a href="https://dreamjrez.github.io/NexxzUp/" target="_blank" rel="noopener noreferrer" class="text-2xl font-syne font-medium hover:text-emerald-400 transition-colors py-2 border-b border-white/5 w-full text-center">
+            Drea.mjr
+        </a>
+        
+        <!-- Project Link 2 (Instagram) -->
+        <a href="https://www.instagram.com/drea.mjr?igsh=eWp5d2VsNGNsZ2dy&igsi=eWp5d2VsNGNsZ2dy" target="_blank" rel="noopener noreferrer" class="text-2xl font-syne font-medium hover:text-emerald-400 transition-colors py-2 flex items-center justify-center gap-3 w-full text-center">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+            insta
+        </a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center px-6 pt-20 z-10">
+        <div class="max-w-4xl text-center">
+            <p id="hero-sub" class="text-xs md:text-sm uppercase tracking-[0.25em] text-emerald-400 mb-6 font-semibold opacity-0 translate-y-4">Pure Intelligence</p>
+            <h1 id="hero-title" class="text-5xl md:text-8xl font-extrabold tracking-tight mb-8 leading-none opacity-0 translate-y-6">
+                AI in its most <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-500">calming form.</span>
+            </h1>
+            <p id="hero-desc" class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-light opacity-0 translate-y-8">
+                A minimalist conversational space where noise fades away, leaving you with pure focus, crystal-clear insights, and deep productivity.
+            </p>
+            <div id="hero-btn" class="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0 translate-y-10">
+                <a href="#about" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-black font-semibold py-4 px-8 rounded-full transition-all duration-300 shadow-lg shadow-emerald-500/20 text-center">
+                    Begin Journey
+                </a>
+                <button id="exploreBtn" class="w-full sm:w-auto border border-white/10 hover:border-white/30 text-white font-medium py-4 px-8 rounded-full transition-all duration-300 text-center bg-white/5 backdrop-blur-md">
+                    Explore Zen
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="about" class="py-32 px-6 md:px-12 relative z-10 border-t border-white/5">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="animate-on-scroll opacity-0 translate-y-10">
+                <p class="text-xs uppercase tracking-widest text-emerald-400 mb-4 font-semibold">The Philosophy</p>
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">Clutter-Free Intelligence</h2>
+                <p class="text-gray-300 mb-6 leading-relaxed font-light">
+                    Traditional digital systems clutter your space with endless parameters, toolbars, and prompts. 
+                </p>
+                <p class="text-gray-300 leading-relaxed font-light">
+                    Zen.ai strips down visual friction to provide a single, elegant ecosystem. It harmonizes with your cognitive flow, allowing you to solve challenging tasks in absolute silence.
+                </p>
+            </div>
+            <div class="relative flex justify-center animate-on-scroll opacity-0 translate-y-10">
+                <div class="w-80 h-80 rounded-full liquid-ui flex items-center justify-center relative glow-accent">
+                    <div class="w-64 h-64 rounded-full border border-emerald-500/20 flex items-center justify-center animate-[spin_25s_linear_infinite]">
+                        <div class="w-4 h-4 bg-emerald-400 rounded-full absolute -top-2"></div>
+                    </div>
+                    <div class="text-center absolute">
+                        <span class="block text-4xl font-syne font-bold text-white mb-1">99.9%</span>
+                        <span class="text-xs uppercase tracking-wider text-gray-500">Noise Reduction</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-32 px-6 md:px-12 relative z-10 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20 animate-on-scroll opacity-0 translate-y-10">
+                <p class="text-xs uppercase tracking-widest text-emerald-400 mb-4 font-semibold">Core Attributes</p>
+                <h2 class="text-3xl md:text-5xl font-bold">Designed for deep work.</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="liquid-ui p-8 rounded-2xl hover:border-emerald-500/30 transition-all duration-500 group animate-on-scroll opacity-0 translate-y-10">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 text-emerald-400 group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-11.314l.707.707m11.314 11.314l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Mindful Interface</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed font-light">
+                        Adaptive dark ambient modes that shift with the natural movement of your day to protect focus and reduce strain.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="liquid-ui p-8 rounded-2xl hover:border-emerald-500/30 transition-all duration-500 group animate-on-scroll opacity-0 translate-y-10">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 text-emerald-400 group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Fluid Architecture</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed font-light">
+                        Zero loading states. Engineered with low-latency frameworks that stream responses instantly to support your natural line of thought.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="liquid-ui p-8 rounded-2xl hover:border-emerald-500/30 transition-all duration-500 group animate-on-scroll opacity-0 translate-y-10">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 text-emerald-400 group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Sovereign Privacy</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed font-light">
+                        No trackers, telemetry, or storage logs. Your operations remain strictly local, preserving complete data ownership.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect Section -->
+    <section id="connect" class="py-32 px-6 md:px-12 relative z-10 border-t border-white/5 bg-black/20">
+        <div class="max-w-4xl mx-auto text-center animate-on-scroll opacity-0 translate-y-10">
+            <h2 class="text-3xl md:text-6xl font-bold mb-6">Experience clarity.</h2>
+            <p class="text-gray-300 text-lg max-w-lg mx-auto mb-10 font-light">
+                Join our waitlist for the open-source release of the platform.
+            </p>
+            <form class="max-w-md mx-auto flex gap-3 p-1.5 border border-white/10 rounded-full bg-white/[0.02] focus-within:border-emerald-400/50 transition-colors">
+                <input type="email" placeholder="Email address" class="bg-transparent text-white px-5 py-3 outline-none flex-grow text-sm placeholder-gray-500 rounded-full">
+                <button type="submit" class="bg-white text-black font-semibold text-sm px-6 py-3 rounded-full hover:bg-emerald-400 hover:text-black transition-all">
+                    Notify Me
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Floating Hint Popup (Fades after 5 seconds) -->
+    <div id="hintBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 liquid-ui px-6 py-4 rounded-2xl max-w-sm w-[90%] text-center shadow-2xl transition-all duration-700 opacity-0 translate-y-4">
+        <p class="text-xs uppercase tracking-widest text-emerald-400 font-bold mb-1">Enhance Your Experience</p>
+        <p class="text-[11px] text-gray-300 font-light leading-relaxed">
+            Turn up your volume for relaxing background music while exploring Zen world
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-white/5 text-center text-xs text-gray-500 relative z-10 bg-black/40">
+        &copy; 2026 Zen.ai. Built with intent.
+    </footer>
+
+    <script>
+        // Set up randomized background video on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const bgVideoElement = document.getElementById('bgVideo');
+            const videos = ['video1.mp4', 'video2.mp4'];
+            const chosenVideo = videos[Math.floor(Math.random() * videos.length)];
+            
+            bgVideoElement.src = chosenVideo;
+            bgVideoElement.load();
+        });
+
+        // GSAP Hero Entrance Animations
+        window.addEventListener('load', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 1.2 }});
+            
+            tl.to('#hero-sub', { opacity: 1, y: 0, delay: 0.2 })
+              .to('#hero-title', { opacity: 1, y: 0 }, '-=0.9')
+              .to('#hero-desc', { opacity: 1, y: 0 }, '-=0.9')
+              .to('#hero-btn', { opacity: 1, y: 0 }, '-=0.9');
+
+            // Scroll animations for on-scroll content
+            gsap.utils.toArray('.animate-on-scroll').forEach(element => {
+                gsap.to(element, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+
+            // Show Hint Message smoothly on load, then hide it after 5 seconds
+            const hintBox = document.getElementById('hintBox');
+            gsap.to(hintBox, { opacity: 1, y: 0, duration: 0.8, delay: 1 });
+            
+            setTimeout(() => {
+                gsap.to(hintBox, { 
+                    opacity: 0, 
+                    y: 20, 
+                    duration: 0.8, 
+                    onComplete: () => hintBox.style.display = 'none' 
+                });
+            }, 5000);
+        });
+
+        // Handle Hamburger Menu Animation and Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const drawerMenu = document.getElementById('drawerMenu');
+        const line1 = document.getElementById('line1');
+        const line2 = document.getElementById('line2');
+        const line3 = document.getElementById('line3');
+        let menuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            
+            if (menuOpen) {
+                // Open menu
+                drawerMenu.classList.remove('translate-x-full');
+                // Transform Hamburger into an 'X'
+                gsap.to(line1, { rotation: 45, y: 6, duration: 0.3 });
+                gsap.to(line2, { opacity: 0, duration: 0.2 });
+                gsap.to(line3, { rotation: -45, y: -6, duration: 0.3 });
+            } else {
+                // Close menu
+                drawerMenu.classList.add('translate-x-full');
+                // Transform 'X' back into Hamburger
+                gsap.to(line1, { rotation: 0, y: 0, duration: 0.3 });
+                gsap.to(line2, { opacity: 1, duration: 0.2 });
+                gsap.to(line3, { rotation: 0, y: 0, duration: 0.3 });
+            }
+        });
+
+        // Close drawer menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (menuOpen && !drawerMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+                menuBtn.click();
+            }
+        });
+
+        // Sound Player Logic (Explore Zen Button Click)
+        const exploreBtn = document.getElementById('exploreBtn');
+        const prankSound = new Audio('Voice_,Loud Moaning.mp3');
+        prankSound.volume = 1.0; // Play at loud / max volume as requested
+
+        exploreBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            prankSound.play().catch(error => {
+                console.warn("Audio play blocked. Interactions are required for browser autoplay policies: ", error);
+            });
+        });
+    </script>
+</body>
+</html>
