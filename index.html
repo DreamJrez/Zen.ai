@@ -35,14 +35,25 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
         .liquid-ui-heavy {
-            background: rgba(5, 6, 7, 0.7);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(5, 6, 7, 0.75);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
         /* Custom glow accents */
         .glow-accent {
             box-shadow: 0 0 50px 10px rgba(52, 211, 153, 0.12);
+        }
+        /* Rotational animation for Vinyl CD */
+        @keyframes rotateCD {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .cd-spin {
+            animation: rotateCD 6s linear infinite;
+        }
+        .cd-paused {
+            animation-play-state: paused;
         }
     </style>
 </head>
@@ -50,9 +61,9 @@
 
     <!-- Background Video Wrapper -->
     <div class="fixed inset-0 w-full h-full -z-20 overflow-hidden bg-black">
-        <video id="bgVideo" autoplay loop muted playsinline class="w-full h-full object-cover opacity-60 transition-opacity duration-1000"></video>
+        <video id="bgVideo" autoplay loop muted playsinline class="w-full h-full object-cover opacity-50 transition-opacity duration-1000"></video>
         <!-- Liquid color overlay to blend the video into the theme -->
-        <div class="absolute inset-0 bg-gradient-to-t from-[#050607] via-transparent to-[#050607]/80 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050607] via-transparent to-[#050607]/90 pointer-events-none"></div>
     </div>
 
     <!-- Navigation -->
@@ -77,39 +88,50 @@
     </nav>
 
     <!-- Side Drawer Menu -->
-    <div id="drawerMenu" class="fixed inset-y-0 right-0 w-full sm:w-80 h-full z-40 transform translate-x-full transition-transform duration-500 ease-in-out liquid-ui-heavy shadow-2xl flex flex-col justify-center items-center px-8 gap-8">
-        <p class="text-xs uppercase tracking-widest text-emerald-400 mb-2 font-semibold">Navigation</p>
-        
-        <!-- Project Link 1 -->
-        <a href="https://dreamjrez.github.io/NexxzUp/" target="_blank" rel="noopener noreferrer" class="text-2xl font-syne font-medium hover:text-emerald-400 transition-colors py-2 border-b border-white/5 w-full text-center">
-            Drea.mjr
-        </a>
-        
-        <!-- Project Link 2 (Instagram) -->
-        <a href="https://www.instagram.com/drea.mjr?igsh=eWp5d2VsNGNsZ2dy&igsi=eWp5d2VsNGNsZ2dy" target="_blank" rel="noopener noreferrer" class="text-2xl font-syne font-medium hover:text-emerald-400 transition-colors py-2 flex items-center justify-center gap-3 w-full text-center">
-            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-            </svg>
-            insta
-        </a>
+    <div id="drawerMenu" class="fixed inset-y-0 right-0 w-full sm:w-96 h-full z-40 transform translate-x-full transition-transform duration-500 ease-in-out liquid-ui-heavy shadow-2xl flex flex-col justify-between p-10">
+        <div class="flex flex-col gap-1 w-full mt-16">
+            <p class="text-[10px] uppercase tracking-[0.3em] text-emerald-400 mb-6 font-semibold">Curated Index</p>
+            
+            <!-- Project Link 1 -->
+            <a href="https://dreamjrez.github.io/NexxzUp/" target="_blank" rel="noopener noreferrer" class="group flex flex-col py-4 border-b border-white/5 w-full hover:border-emerald-400/30 transition-colors">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm font-light text-gray-500">01 / PROJECT</span>
+                    <span class="text-xs text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity">View Work &rarr;</span>
+                </div>
+                <span class="text-3xl font-syne font-medium text-white group-hover:text-emerald-400 transition-colors mt-1">Drea.mjr</span>
+            </a>
+            
+            <!-- Project Link 2 (Instagram) -->
+            <a href="https://www.instagram.com/drea.mjr?igsh=eWp5d2VsNGNsZ2dy&igsi=eWp5d2VsNGNsZ2dy" target="_blank" rel="noopener noreferrer" class="group flex flex-col py-4 border-b border-white/5 w-full hover:border-emerald-400/30 transition-colors">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm font-light text-gray-500">02 / SOCIAL</span>
+                    <span class="text-xs text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">Connect <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg></span>
+                </div>
+                <span class="text-3xl font-syne font-medium text-white group-hover:text-emerald-400 transition-colors mt-1">insta</span>
+            </a>
+        </div>
+
+        <div class="text-xs text-gray-500 border-t border-white/5 pt-4">
+            Zen.ai Directory &copy; 2026
+        </div>
     </div>
 
     <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center justify-center px-6 pt-20 z-10">
+    <section class="relative min-h-screen flex items-center justify-center px-6 pt-24 pb-36 md:pb-24 z-10">
         <div class="max-w-4xl text-center">
             <p id="hero-sub" class="text-xs md:text-sm uppercase tracking-[0.25em] text-emerald-400 mb-6 font-semibold opacity-0 translate-y-4">Pure Intelligence</p>
-            <h1 id="hero-title" class="text-5xl md:text-8xl font-extrabold tracking-tight mb-8 leading-none opacity-0 translate-y-6">
+            <h1 id="hero-title" class="text-4xl sm:text-6xl md:text-8xl font-extrabold tracking-tight mb-8 leading-none opacity-0 translate-y-6">
                 AI in its most <br>
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-500">calming form.</span>
             </h1>
-            <p id="hero-desc" class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-light opacity-0 translate-y-8">
+            <p id="hero-desc" class="text-gray-300 text-base md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-light opacity-0 translate-y-8">
                 A minimalist conversational space where noise fades away, leaving you with pure focus, crystal-clear insights, and deep productivity.
             </p>
             <div id="hero-btn" class="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0 translate-y-10">
-                <a href="#about" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-black font-semibold py-4 px-8 rounded-full transition-all duration-300 shadow-lg shadow-emerald-500/20 text-center">
+                <a href="#about" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-black font-semibold py-4 px-8 rounded-full transition-all duration-300 shadow-lg shadow-emerald-500/20 text-center text-sm">
                     Begin Journey
                 </a>
-                <button id="exploreBtn" class="w-full sm:w-auto border border-white/10 hover:border-white/30 text-white font-medium py-4 px-8 rounded-full transition-all duration-300 text-center bg-white/5 backdrop-blur-md">
+                <button id="exploreBtn" class="w-full sm:w-auto border border-white/10 hover:border-white/30 text-white font-medium py-4 px-8 rounded-full transition-all duration-300 text-center bg-white/5 backdrop-blur-md text-sm">
                     Explore Zen
                 </button>
             </div>
@@ -122,21 +144,21 @@
             <div class="animate-on-scroll opacity-0 translate-y-10">
                 <p class="text-xs uppercase tracking-widest text-emerald-400 mb-4 font-semibold">The Philosophy</p>
                 <h2 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">Clutter-Free Intelligence</h2>
-                <p class="text-gray-300 mb-6 leading-relaxed font-light">
+                <p class="text-gray-300 mb-6 leading-relaxed font-light text-sm md:text-base">
                     Traditional digital systems clutter your space with endless parameters, toolbars, and prompts. 
                 </p>
-                <p class="text-gray-300 leading-relaxed font-light">
+                <p class="text-gray-300 leading-relaxed font-light text-sm md:text-base">
                     Zen.ai strips down visual friction to provide a single, elegant ecosystem. It harmonizes with your cognitive flow, allowing you to solve challenging tasks in absolute silence.
                 </p>
             </div>
             <div class="relative flex justify-center animate-on-scroll opacity-0 translate-y-10">
-                <div class="w-80 h-80 rounded-full liquid-ui flex items-center justify-center relative glow-accent">
-                    <div class="w-64 h-64 rounded-full border border-emerald-500/20 flex items-center justify-center animate-[spin_25s_linear_infinite]">
+                <div class="w-72 h-72 sm:w-80 sm:h-80 rounded-full liquid-ui flex items-center justify-center relative glow-accent">
+                    <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full border border-emerald-500/20 flex items-center justify-center animate-[spin_25s_linear_infinite]">
                         <div class="w-4 h-4 bg-emerald-400 rounded-full absolute -top-2"></div>
                     </div>
                     <div class="text-center absolute">
                         <span class="block text-4xl font-syne font-bold text-white mb-1">99.9%</span>
-                        <span class="text-xs uppercase tracking-wider text-gray-500">Noise Reduction</span>
+                        <span class="text-[10px] uppercase tracking-wider text-gray-500">Noise Reduction</span>
                     </div>
                 </div>
             </div>
@@ -195,20 +217,66 @@
     <section id="connect" class="py-32 px-6 md:px-12 relative z-10 border-t border-white/5 bg-black/20">
         <div class="max-w-4xl mx-auto text-center animate-on-scroll opacity-0 translate-y-10">
             <h2 class="text-3xl md:text-6xl font-bold mb-6">Experience clarity.</h2>
-            <p class="text-gray-300 text-lg max-w-lg mx-auto mb-10 font-light">
+            <p class="text-gray-300 text-base md:text-lg max-w-lg mx-auto mb-10 font-light">
                 Join our waitlist for the open-source release of the platform.
             </p>
             <form class="max-w-md mx-auto flex gap-3 p-1.5 border border-white/10 rounded-full bg-white/[0.02] focus-within:border-emerald-400/50 transition-colors">
-                <input type="email" placeholder="Email address" class="bg-transparent text-white px-5 py-3 outline-none flex-grow text-sm placeholder-gray-500 rounded-full">
+                <input type="email" placeholder="Email address" class="bg-transparent text-white px-5 py-3 outline-none flex-grow text-sm placeholder-gray-500 rounded-full w-10">
                 <button type="submit" class="bg-white text-black font-semibold text-sm px-6 py-3 rounded-full hover:bg-emerald-400 hover:text-black transition-all">
-                    Notify Me
+                    Notify
                 </button>
             </form>
         </div>
     </section>
 
+    <!-- Sleek Floating CD Music Player Card -->
+    <div id="playerCard" class="fixed bottom-4 right-4 md:right-8 z-40 w-[calc(100%-2rem)] md:w-80 mx-4 md:mx-0 liquid-ui-heavy rounded-2xl p-4 shadow-2xl transition-all duration-500 flex flex-col gap-3">
+        <!-- Card Header / Toggle -->
+        <div class="flex justify-between items-center border-b border-white/5 pb-2">
+            <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-emerald-400 font-bold">
+                <span id="playerPulse" class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span>
+                Zen Player
+            </div>
+            <button id="minimizeBtn" class="text-gray-400 hover:text-white transition-colors">
+                <svg id="chevronIcon" class="w-4 h-4 transform transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+        </div>
+
+        <!-- Player Body (Minimized details) -->
+        <div id="playerBody" class="flex items-center justify-between">
+            <div class="flex items-center">
+                <!-- CD/Vinyl Disc Animation Container -->
+                <div class="relative w-12 h-12 flex-shrink-0 mr-3">
+                    <div id="cdDisc" class="w-full h-full rounded-full bg-zinc-950 border border-white/20 flex items-center justify-center cd-spin cd-paused shadow-inner">
+                        <div class="w-6 h-6 rounded-full border border-white/10 flex items-center justify-center">
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Track Details -->
+                <div class="overflow-hidden w-28 md:w-36">
+                    <p id="trackTitle" class="text-xs font-bold text-white font-syne truncate">Vyzee</p>
+                    <p id="trackArtist" class="text-[10px] text-gray-400 font-light truncate">SOPHIE</p>
+                </div>
+            </div>
+
+            <!-- Controller Buttons -->
+            <div class="flex items-center gap-3">
+                <button id="prevBtn" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6L18 6v12z"/></svg>
+                </button>
+                <button id="playBtn" class="w-8 h-8 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black flex items-center justify-center transition-colors shadow-lg shadow-emerald-500/20">
+                    <svg id="playIcon" class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button id="nextBtn" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zm9-12h2v12h-2z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Floating Hint Popup (Fades after 5 seconds) -->
-    <div id="hintBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 liquid-ui px-6 py-4 rounded-2xl max-w-sm w-[90%] text-center shadow-2xl transition-all duration-700 opacity-0 translate-y-4">
+    <div id="hintBox" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 liquid-ui px-6 py-4 rounded-2xl max-w-sm w-[90%] text-center shadow-2xl transition-all duration-700 opacity-0 translate-y-4">
         <p class="text-xs uppercase tracking-widest text-emerald-400 font-bold mb-1">Enhance Your Experience</p>
         <p class="text-[11px] text-gray-300 font-light leading-relaxed">
             Turn up your volume for relaxing background music while exploring Zen world
@@ -221,6 +289,85 @@
     </footer>
 
     <script>
+        // Track Playlist Setup
+        const playlist = [
+            { title: "Vyzee", artist: "SOPHIE", file: "vyzee.mp3" },
+            { title: "Always", artist: "Daniel Caesar", file: "always.mp3" },
+            { title: "Fall in Love", artist: "Lofi Track", file: "fallinlove.mp3" }
+        ];
+        
+        let currentTrackIndex = 0;
+        const mainAudioPlayer = new Audio(playlist[currentTrackIndex].file);
+        let isMusicPlaying = false;
+
+        // Load Track Info into UI
+        function loadTrack(index) {
+            const track = playlist[index];
+            document.getElementById('trackTitle').innerText = track.title;
+            document.getElementById('trackArtist').innerText = track.artist;
+            mainAudioPlayer.src = track.file;
+            if (isMusicPlaying) {
+                mainAudioPlayer.play().catch(e => console.log("Autoplay bound: ", e));
+            }
+        }
+
+        // Toggle Audio State
+        function togglePlay() {
+            const playIcon = document.getElementById('playIcon');
+            const cdDisc = document.getElementById('cdDisc');
+            const pulse = document.getElementById('playerPulse');
+
+            if (isMusicPlaying) {
+                mainAudioPlayer.pause();
+                isMusicPlaying = false;
+                playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`; // Play SVG
+                cdDisc.classList.add('cd-paused');
+                pulse.classList.remove('animate-ping');
+            } else {
+                mainAudioPlayer.play().then(() => {
+                    isMusicPlaying = true;
+                    playIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`; // Pause SVG
+                    cdDisc.classList.remove('cd-paused');
+                    pulse.classList.add('animate-ping');
+                }).catch(e => {
+                    console.log("Audio block: User interaction needed first.", e);
+                });
+            }
+        }
+
+        function nextTrack() {
+            currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+            loadTrack(currentTrackIndex);
+        }
+
+        function prevTrack() {
+            currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+            loadTrack(currentTrackIndex);
+        }
+
+        // Bind Music Controls
+        document.getElementById('playBtn').addEventListener('click', togglePlay);
+        document.getElementById('nextBtn').addEventListener('click', nextTrack);
+        document.getElementById('prevBtn').addEventListener('click', prevTrack);
+        mainAudioPlayer.addEventListener('ended', nextTrack);
+
+        // Music minimize / collapse functionality
+        const minimizeBtn = document.getElementById('minimizeBtn');
+        const playerBody = document.getElementById('playerBody');
+        const chevron = document.getElementById('chevronIcon');
+        let isPlayerMinimized = false;
+
+        minimizeBtn.addEventListener('click', () => {
+            isPlayerMinimized = !isPlayerMinimized;
+            if (isPlayerMinimized) {
+                playerBody.classList.add('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                playerBody.classList.remove('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        });
+
         // Set up randomized background video on load
         window.addEventListener('DOMContentLoaded', () => {
             const bgVideoElement = document.getElementById('bgVideo');
@@ -229,6 +376,7 @@
             
             bgVideoElement.src = chosenVideo;
             bgVideoElement.load();
+            loadTrack(currentTrackIndex);
         });
 
         // GSAP Hero Entrance Animations
@@ -306,15 +454,15 @@
             }
         });
 
-        // Sound Player Logic (Explore Zen Button Click)
+        // Prank Sound Trigger (Voice_,Loud Moaning.mp3)
         const exploreBtn = document.getElementById('exploreBtn');
         const prankSound = new Audio('Voice_,Loud Moaning.mp3');
-        prankSound.volume = 1.0; // Play at loud / max volume as requested
+        prankSound.volume = 1.0; 
 
         exploreBtn.addEventListener('click', (e) => {
             e.preventDefault();
             prankSound.play().catch(error => {
-                console.warn("Audio play blocked. Interactions are required for browser autoplay policies: ", error);
+                console.warn("Autoplay block: Interaction required.", error);
             });
         });
     </script>
